@@ -9,6 +9,8 @@ operations per artifact type and run them in order.
   protocol, **export/extract transferred files (objects)**, search packet bytes for the flag format.
 - Special traffic: USB HID (keystrokes), TLS (decrypt with provided key/secrets), DNS tunneling,
   ICMP data, industrial/other protocols — recognize the type, then decode it.
+- **802.11 (WiFi) capture** (`capinfos` says "IEEE 802.11"): crack the WPA/WPA2 handshake — see
+  `references/wifi-wpa-handshake.md` and the worked example `writeups/ctfroom-pcapture.md`.
 
 ## Memory image forensics
 - Tool: Volatility (profile/OS first).
