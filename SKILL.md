@@ -43,6 +43,7 @@ Then classify and **read the matching playbook** before advising:
 | Reverse engineering | `references/reverse.md` |
 | Pwn / binary exploitation | `references/pwn.md` |
 | Forensics (pcap, disk, memory, logs) | `references/forensics.md` |
+| Cloud & Infrastructure (AWS/Azure/GCP, containers, k8s) | `references/cloud.md` |
 | Steganography | `references/stego.md` |
 | OSINT | `references/osint.md` |
 | Misc (encodings, jails, programming, esolangs) | `references/misc.md` |
