@@ -24,6 +24,7 @@ Learn the EVM/Ethereum model and Remix tooling; read Solidity for logic/economic
 ## AWD — Attack-with-Defense (Ch.11)
 Live offense+defense: prep a toolkit beforehand, react fast, capture flags persistently (automate),
 patch your own services while monitoring traffic to learn others' attacks.
+Full playbook: `references/awd.md`; exploit-spray skeleton: `tools/awd_loop.py`.
 
 ## Penetration-test ranges (Ch.12)
 Full chain on authorized labs only: recon (Nmap) → foothold (known-vuln exploit) → pivot
