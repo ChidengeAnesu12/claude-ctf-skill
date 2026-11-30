@@ -1,27 +1,40 @@
-# Steganography — Approach Guide
+# Steganography — Specialty (index)
 
-Derived from *Handbook for CTFers* Ch.9.1–9.2. A layered search — always ask "is another file or
-message hidden inside this one?"
+A full steganography specialty for CTF/forensics, distilled from:
+- Kharrazi, Sencar & Memon — *Image Steganography: Concepts and Practice*
+- Michael T. Raggo — *Steganography, Steganalysis & Cryptanalysis* (Black Hat)
+- AL-Ani, Zaidan et al. — *Overview: Main Fundamentals for Steganography*
+- Joceli Mayer (ed.) — *Steganography: The Art of Hiding Information* (CC-BY, 2024)
 
-## Layered workflow (do in order)
-1. **File-level first.** `file`, check magic bytes, look for **concatenated/embedded files**
-   (carving). A second file appended after the first is the single most common trick.
-2. **Metadata.** EXIF and other metadata fields — comments, author, GPS, maker notes.
-3. **Image bit-planes.** **LSB** steganography — extract least-significant bits across channels;
-   try bit-plane views and channel splits.
-4. **Blind watermarks.** Frequency-domain / DCT watermarks revealed with the right tool.
-5. **Encrypted archives (9.2).** If you recover a password-protected ZIP: known-plaintext attack
-   and other ZIP-crypto weaknesses; crack weak passwords.
+Steganography = hiding the **existence** of a message (vs cryptography, which hides the *content*).
+In CTF you are almost always the **steganalyst/solver**: given a carrier, find and extract the
+hidden data. So this specialty is detection- and extraction-first.
 
-## Carrier-specific notes
-- **Images:** PNG chunks, JPEG trailing data, palette tricks, LSB; compare against an original if given.
-- **Audio:** spectrogram text, LSB in samples, DTMF/Morse.
-- **Documents/archives:** hidden layers, nested archives, polyglots.
+## The 60-second workflow (always start here)
+1. **Identify the carrier** — `file`, magic bytes, size vs expected. Image? audio? doc? archive?
+2. **File-level first** — is another file *appended/embedded*? (`binwalk`, carve). The #1 trick.
+3. **Metadata** — `exiftool` (comments, author, GPS, maker notes).
+4. **Structure** — hex view header/trailer; compare to a clean file of the same type if you have one.
+5. **Carrier-specific extraction** — LSB/bit-planes (image), spectrogram (audio), etc.
+6. **Identify the tool** — signatures (steghide, OpenStego, etc.) → use that tool to extract.
+7. **Crack the passphrase** if the tool needs one (wordlist).
+8. **Decode the payload** — grep for the flag format and its base64/hex/rot13 forms after every step.
+
+## Deep-dive files (read the one(s) that match the carrier)
+| File | Covers |
+|---|---|
+| `stego/concepts.md` | terminology, prisoner's problem, taxonomy, security & capacity, LSB/transform theory |
+| `stego/images.md` | image stego: spatial (LSB, PVD, palette/GIF), transform (JPEG DCT, F5, OutGuess), tools |
+| `stego/audio-video.md` | audio (LSB, echo, phase, spread-spectrum, spectrogram, SSTV/DTMF), video |
+| `stego/text-network-filesystem.md` | text/zero-width/whitespace, network covert channels, NTFS ADS, archives, polyglots |
+| `stego/steganalysis.md` | detection: visual/structural/statistical, chi-square, RS, sample-pairs, universal/ML, tool ID |
+| `stego/tools-and-ctf.md` | the full toolbox + install, CTF challenge patterns, extraction recipes |
+
+Paths are relative to the skill's `references/` folder. For a stego challenge, read
+`stego/tools-and-ctf.md` plus the carrier-specific file; reach into the others as needed.
 
 ## Mindset
-Exhaust the simple layers (append/carve, metadata) before reaching for exotic LSB/watermark tools.
-Always grep extracted data for the flag format and its base64/hex/rot13 encodings.
-
-## Tools (install in WSL)
-`binwalk`, `foremost`, `exiftool`, `steghide`, `zsteg` (PNG LSB), `stegsolve`, `zbar` (QR),
-Audacity/Sonic Visualiser (audio), Pillow/`scapy` (Python).
+Exhaust the cheap layers (append/carve, metadata, strings) before the exotic ones (LSB planes,
+DCT, spectrograms). Keep notes of what you tried. Many challenges nest layers (e.g. carve a ZIP →
+crack it → LSB the image inside → base64 the result), so re-run the whole workflow on each thing
+you extract.
