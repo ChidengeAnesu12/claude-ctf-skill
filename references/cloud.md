@@ -52,6 +52,15 @@ over-broad policy, an exposed key, a privileged container), not a memory bug. Id
 principal, list its real permissions, and follow the first thing it can touch that it shouldn't.
 Grep every bucket/secret/env dump for the flag format and its base64 form.
 
-## Tools
-`awscli`/`az`/`gcloud`, `kubectl`, `pacu`, `ScoutSuite`, `prowler`, `cloudfox`, `trivy`,
-`kube-hunter`, `deepce`, `cdk`, `amicontained`, `jq`, `boto3` (Python). Install via `~/ctf-fix.sh`.
+## Tools (this machine)
+- **Cloud CLIs:** `aws`, `az`, `kubectl` (apt). `gcloud` not installed — add from Google's repo if a GCP challenge needs it.
+- **Auditing:** `scout` (ScoutSuite, via pipx) — primary multi-cloud posture auditor. `pacu` (AWS exploitation). `cloudfox` (`~/tools/cloudfox`, AWS attack-path mapping).
+- **Containers:** `trivy` (image/secret scan), `cdk` + `deepce.sh` (`~/tools/`, escape enumeration), `docker`, `kube-hunter`.
+- **Python:** `boto3` in `~/ctf-venv` (activate with `ctf`).
+- **prowler:** not installable on this machine's Python 3.14 (3.x crashes, 4.x+ has no 3.14 build).
+  Use the Docker image instead, after a logout/login for docker-group access:
+  `docker run --rm -v ~/.aws:/home/prowler/.aws toniblyx/prowler:latest aws`.
+  ScoutSuite covers the same ground, so prowler is optional for CTF.
+
+Install/repair via `~/ctf-fix.sh` (run with sudo). Keep cloud auditors in isolated pipx envs, not
+the shared `ctf-venv` — their pinned deps otherwise break capa/floss.
