@@ -32,6 +32,12 @@ Work in the user's current project/challenge directory. Keep each challenge in i
 > rules document and code of conduct; disclosure + human-in-the-loop keeps you clear of the
 > "undisclosed automated solver" line.
 
+- **Know the setter.** For any challenge from **POTRAZ National CTF or CTFROOM**, read
+  `references/author-profile.md` FIRST — these are made by the same team and their habits repeat
+  (decoys everywhere, anti-AI/prompt-injection traps, narrative-brief-as-spec, leetspeak `flag{...}`,
+  reused SSRF-mesh / stego-bitplane architectures). `references/solved-challenges.md` is the
+  per-challenge technique log. This often predicts the flag's location and the traps before you start.
+
 ## 0. Scope check (always)
 Only attack targets that are clearly authorized: practice platforms (picoCTF, CTFRoom, HackTheBox,
 TryHackMe, OverTheWire, CryptoHack, pwn.college, root-me, CyLab Academy, etc.), live CTF
