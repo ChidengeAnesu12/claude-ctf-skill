@@ -24,6 +24,9 @@ Derived from *Handbook for CTFers* Ch.1–3 & Ch.10. Workflow first, then the cl
   access-forbidden bypass, image-check bypass, temp-file & ZIP tricks.
 - **Deserialization** — PHP (incl. Phar) and Java gadget chains; recognize the blob, find the chain.
 - **Python security** — sandbox escape, SSTI/format-string, XXE, pickle.
+  For Python **pickle** deserialization (RCE + cookie/auth-bypass), see
+  `references/pickle-deserialization.md` and the worked example
+  `writeups/ctfroom-enhanced-flask.md`.
 - **Logic flaws** — race conditions, price/order tampering; bugs in business logic, not syntax.
 
 ## Tools

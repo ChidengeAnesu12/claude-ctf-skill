@@ -13,6 +13,8 @@ Derived from *Handbook for CTFers* Ch.7. The primitive is rarely broken — look
 - **Block ciphers** — identify the **mode** (ECB/CBC/OFB/CFB/CTR); the mode is the weakness
   (ECB block leakage, CBC bit-flipping / padding oracle). DES is Feistel; AES uses finite-field math.
 - **Stream** — recover generator state: LCG and LFSR from known output; RC4 weaknesses.
+  **Keystream/OTP reuse (two-time pad):** see `references/crypto-two-time-pad.md` and the worked
+  example `writeups/ctfroom-keystream-dejavu.md` (tools: `tools/cribdrag.py`, `tools/recover.py`).
 - **Public key** — RSA is a *menu selected by the parameters* (small n, small e, shared factors,
   close primes, oracle, …). Discrete-log systems (ElGamal/ECC) → DLP algorithms.
 - **Other** — Diffie-Hellman, hash length-extension, Shamir secret sharing.
